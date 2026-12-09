@@ -14,18 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows
-            os: ubuntu-latest
-            platform: windows
           - name: Android64
             os: ubuntu-latest
             platform: android64
-          - name: Android32
+          - name: Windows
             os: ubuntu-latest
-            platform: android32
-          - name: macOS
-            os: macos-latest
-            platform: macos
+            platform: windows
 
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +30,7 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           platform: ${{ matrix.platform }}
+          sdk: v5.10.0
           cache: true
 
       - name: Upload Build Output
