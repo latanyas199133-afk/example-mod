@@ -1,0 +1,10 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: geode-sdk/build-geode-mod/.github/workflows/multi-platform.yml@v5
+    with:
+      geode: v5.11.2
+      platforms: windows,android64,macos
